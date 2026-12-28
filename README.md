@@ -1,4 +1,6 @@
-# RechnungPilot — Swiss QR Invoice Manager
+﻿# RechnungPilot — Swiss QR Invoice Manager
+
+![CI](https://github.com/davidep994/rechnungpilot-qr-invoice-manager/actions/workflows/ci.yml/badge.svg)
 
 An invoice manager for Swiss small businesses and cafés that creates real
 **QR-Rechnung** (Swiss QR-bill) payment parts per the SIX Implementation
@@ -37,7 +39,7 @@ Built by someone who ran a real café and already built a digital bank
 
 ## Roadmap
 
-- [ ] Phase 0 — Foundations: repository, CI, Docker, Flyway, ADR-0001
+- [x] Phase 0 — Foundations: repository, CI, Docker, Flyway, ADR-0001
 - [ ] Phase 1 — Companies and customers: registration, JWT, structured
       addresses, IBAN / QR-IBAN validation
 - [ ] Phase 2 — Invoices: line items, VAT, BigDecimal totals, numbering,
@@ -53,3 +55,4 @@ Built by someone who ran a real café and already built a digital bank
 ## Author
 
 Davide Pinna — https://davidepinna.dev
+
