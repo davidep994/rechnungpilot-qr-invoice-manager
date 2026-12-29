@@ -48,6 +48,12 @@ public class Customer {
         this.email = email;
     }
 
+    public void update(String name, Address address, String email) {
+        this.name = name;
+        this.address = address;
+        this.email = email;
+    }
+
     public Long getId() { return id; }
     public Company getCompany() { return company; }
     public String getName() { return name; }
