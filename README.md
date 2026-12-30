@@ -42,7 +42,7 @@ Built by someone who ran a real café and already built a digital bank
 - [x] Phase 0 — Foundations: repository, CI, Docker, Flyway, ADR-0001
 - [x] Phase 1 — Companies and customers: registration, JWT, structured
       addresses, IBAN / QR-IBAN validation
-- [ ] Phase 2 — Invoices: line items, VAT, BigDecimal totals, numbering,
+- [x] Phase 2 — Invoices: line items, VAT, BigDecimal totals, numbering,
       DRAFT / SENT / PAID / OVERDUE / CANCELLED states
 - [ ] Phase 3 — QR-bill engine: SPC payload, QRR / SCOR / NON, check digits,
       QR code with Swiss cross
@@ -55,5 +55,6 @@ Built by someone who ran a real café and already built a digital bank
 ## Author
 
 Davide Pinna — https://davidepinna.dev
+
 
 

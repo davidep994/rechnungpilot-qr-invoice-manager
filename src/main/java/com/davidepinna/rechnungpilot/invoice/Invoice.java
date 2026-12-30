@@ -84,6 +84,14 @@ public class Invoice {
         this.dueDate = dueDate;
     }
 
+    public void updateDraft(Customer customer, LocalDate issueDate,
+                            LocalDate dueDate) {
+        this.customer = customer;
+        this.issueDate = issueDate;
+        this.dueDate = dueDate;
+        this.updatedAt = Instant.now();
+    }
+
     public void replaceLines(List<InvoiceLine> newLines) {
         lines.clear();
         newLines.forEach(this::addLine);
@@ -99,6 +107,22 @@ public class Invoice {
         this.subtotalNet = subtotalNet;
         this.vatTotal = vatTotal;
         this.totalGross = totalGross;
+        this.updatedAt = Instant.now();
+    }
+
+    public void markSent(String number) {
+        this.number = number;
+        this.status = InvoiceStatus.SENT;
+        this.updatedAt = Instant.now();
+    }
+
+    public void markPaid() {
+        this.status = InvoiceStatus.PAID;
+        this.updatedAt = Instant.now();
+    }
+
+    public void markCancelled() {
+        this.status = InvoiceStatus.CANCELLED;
         this.updatedAt = Instant.now();
     }
 
