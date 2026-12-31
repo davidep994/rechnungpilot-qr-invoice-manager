@@ -44,7 +44,7 @@ Built by someone who ran a real café and already built a digital bank
       addresses, IBAN / QR-IBAN validation
 - [x] Phase 2 — Invoices: line items, VAT, BigDecimal totals, numbering,
       DRAFT / SENT / PAID / OVERDUE / CANCELLED states
-- [ ] Phase 3 — QR-bill engine: SPC payload, QRR / SCOR / NON, check digits,
+- [x] Phase 3 — QR-bill engine: SPC payload, QRR / SCOR / NON, check digits,
       QR code with Swiss cross
 - [ ] Phase 4 — PDF: professional invoice with QR-Rechnung payment part
 - [ ] Phase 5 — Due dates, scheduled overdue job, Mahnung reminders, dashboard
@@ -55,6 +55,7 @@ Built by someone who ran a real café and already built a digital bank
 ## Author
 
 Davide Pinna — https://davidepinna.dev
+
 
 
 
