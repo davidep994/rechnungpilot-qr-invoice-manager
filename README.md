@@ -27,6 +27,17 @@ Built by someone who ran a real café and already built a digital bank
   camt.054 import.
 - **German and English UI** — Angular frontend with DE/EN i18n.
 
+## Extracta Integration
+
+RechnungPilot can receive approved invoices from [Extracta](https://extracta.davidepinna.dev), the Swiss invoice AI intake:
+
+```text
+POST /api/imports/extracta
+Authorization: Bearer <JWT>
+```
+
+The import is tenant-scoped and idempotent on `externalSource + externalDocumentId`. It creates the customer when needed, infers the Swiss MWST rate from the Extracta totals, and stores the invoice as a draft ready for review, QR-bill generation and sending. Repeating the same import returns the existing draft with `replayed: true`.
+
 ## Tech stack
 
 - Java 21, Spring Boot, Spring Web, Spring Data JPA, Spring Security
