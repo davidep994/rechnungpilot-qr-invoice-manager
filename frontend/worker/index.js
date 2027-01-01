@@ -1,4 +1,4 @@
-const BACKEND = "https://REPLACE-WITH-RENDER-URL.onrender.com";
+const BACKEND = "https://rechnungpilot-qr-invoice-manager.onrender.com";
 
 export default {
   async fetch(request, env) {
