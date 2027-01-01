@@ -67,6 +67,12 @@ public class Invoice {
     @OrderBy("position ASC")
     private List<InvoiceLine> lines = new ArrayList<>();
 
+    @Column(name = "external_source", length = 40)
+    private String externalSource;
+
+    @Column(name = "external_document_id", length = 80)
+    private String externalDocumentId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
@@ -82,6 +88,12 @@ public class Invoice {
         this.customer = customer;
         this.issueDate = issueDate;
         this.dueDate = dueDate;
+    }
+
+    public void markImported(String externalSource, String externalDocumentId) {
+        this.externalSource = externalSource;
+        this.externalDocumentId = externalDocumentId;
+        this.updatedAt = Instant.now();
     }
 
     public void updateDraft(Customer customer, LocalDate issueDate,
@@ -143,6 +155,8 @@ public class Invoice {
     public BigDecimal getVatTotal() { return vatTotal; }
     public BigDecimal getTotalGross() { return totalGross; }
     public List<InvoiceLine> getLines() { return lines; }
+    public String getExternalSource() { return externalSource; }
+    public String getExternalDocumentId() { return externalDocumentId; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

@@ -15,6 +15,9 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 
     Optional<Invoice> findByIdAndCompanyId(Long id, Long companyId);
 
+    Optional<Invoice> findByCompanyIdAndExternalSourceAndExternalDocumentId(
+            Long companyId, String externalSource, String externalDocumentId);
+
     Optional<Invoice> findTopByCompanyIdAndNumberStartingWithOrderByNumberDesc(
             Long companyId, String prefix);
 
