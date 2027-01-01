@@ -121,6 +121,11 @@ public class Invoice {
         this.updatedAt = Instant.now();
     }
 
+    public void markOverdue() {
+        this.status = InvoiceStatus.OVERDUE;
+        this.updatedAt = Instant.now();
+    }
+
     public void markCancelled() {
         this.status = InvoiceStatus.CANCELLED;
         this.updatedAt = Instant.now();

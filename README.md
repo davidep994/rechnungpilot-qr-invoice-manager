@@ -47,7 +47,7 @@ Built by someone who ran a real café and already built a digital bank
 - [x] Phase 3 — QR-bill engine: SPC payload, QRR / SCOR / NON, check digits,
       QR code with Swiss cross
 - [x] Phase 4 — PDF: professional invoice with QR-Rechnung payment part
-- [ ] Phase 5 — Due dates, scheduled overdue job, Mahnung reminders, dashboard
+- [x] Phase 5 — Due dates, scheduled overdue job, Mahnung reminders, dashboard
 - [ ] Phase 6 — camt.054 import and automatic reconciliation (idempotent)
 - [ ] Phase 7 — Angular frontend, German and English
 - [ ] Phase 8 — Deploy at invoices.davidepinna.dev, demo café data, screenshots
@@ -55,6 +55,7 @@ Built by someone who ran a real café and already built a digital bank
 ## Author
 
 Davide Pinna — https://davidepinna.dev
+
 
 
 
