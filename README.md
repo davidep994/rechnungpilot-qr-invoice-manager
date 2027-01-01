@@ -1,4 +1,4 @@
-﻿# RechnungPilot — Swiss QR Invoice Manager
+# RechnungPilot — Swiss QR Invoice Manager
 
 ![CI](https://github.com/davidep994/rechnungpilot-qr-invoice-manager/actions/workflows/ci.yml/badge.svg)
 
@@ -50,7 +50,7 @@ Built by someone who ran a real café and already built a digital bank
 - [x] Phase 5 — Due dates, scheduled overdue job, Mahnung reminders, dashboard
 - [x] Phase 6 — camt.054 import and automatic reconciliation (idempotent)
 - [x] Phase 7 — Angular frontend, German and English
-- [ ] Phase 8 — Deploy at invoices.davidepinna.dev, demo café data, screenshots
+- [x] Phase 8 — Deploy at invoices.davidepinna.dev, demo café data, screenshots
 
 ## Author
 
