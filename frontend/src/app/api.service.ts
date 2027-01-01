@@ -100,7 +100,17 @@ export class ApiService {
   createCustomer(customer: Omit<Customer, 'id'>): Promise<Customer> {
     return this.request('/customers', {
       method: 'POST',
-      body: JSON.stringify(customer),
+      body: JSON.stringify({
+        name: customer.name,
+        address: {
+          street: customer.street,
+          buildingNumber: customer.buildingNumber,
+          postalCode: customer.postalCode,
+          city: customer.city,
+          country: customer.country,
+        },
+        email: customer.email,
+      }),
     });
   }
 
