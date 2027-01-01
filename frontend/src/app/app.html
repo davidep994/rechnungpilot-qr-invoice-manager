@@ -1,0 +1,166 @@
+@if (!api.auth()) {
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="brand-mark">+</div>
+      <p class="eyebrow">Swiss QR-Rechnung manager</p>
+      <h1>RechnungPilot</h1>
+      <p class="muted">
+        Invoices, QR-bills, reminders and camt.054 reconciliation
+        for Swiss small businesses and cafés.
+      </p>
+
+      <label>
+        Email
+        <input [(ngModel)]="loginForm.email" type="email" />
+      </label>
+      <label>
+        Password
+        <input [(ngModel)]="loginForm.password" type="password" />
+      </label>
+      <button class="primary" (click)="login()" [disabled]="busy()">
+        Sign in
+      </button>
+      <p class="demo">Demo account is pre-filled.</p>
+      @if (error()) { <p class="error">{{ error() }}</p> }
+    </section>
+  </main>
+} @else {
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">RechnungPilot</p>
+      <h1>{{ api.auth()?.companyName }}</h1>
+    </div>
+    <div class="top-actions">
+      <span class="badge">{{ api.auth()?.qrIban ? 'QR-IBAN · QRR' : 'IBAN · SCOR' }}</span>
+      <button (click)="overdueCheck()" [disabled]="busy()">Overdue check</button>
+      <label class="file-button">
+        Import camt.054
+        <input type="file" accept=".xml" (change)="importCamt($event)" />
+      </label>
+      <button (click)="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    @if (message()) { <p class="notice">{{ message() }}</p> }
+    @if (error()) { <p class="error">{{ error() }}</p> }
+
+    @if (dashboard(); as d) {
+      <section class="stats">
+        <article><span>Open</span><strong>{{ money(d.openAmount) }}</strong><small>{{ d.sentCount + d.overdueCount }} invoices</small></article>
+        <article class="danger"><span>Overdue</span><strong>{{ money(d.overdueAmount) }}</strong><small>{{ d.overdueCount }} invoices</small></article>
+        <article><span>Paid</span><strong>{{ d.paidCount }}</strong><small>invoices closed</small></article>
+        <article><span>Drafts</span><strong>{{ d.draftCount }}</strong><small>not numbered yet</small></article>
+      </section>
+    }
+
+    <section class="grid">
+      <article class="card">
+        <h2>New invoice</h2>
+        <label>
+          Customer
+          <select [(ngModel)]="invoiceForm.customerId">
+            @for (customer of customers(); track customer.id) {
+              <option [value]="customer.id">{{ customer.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Description
+          <input [(ngModel)]="invoiceForm.description" />
+        </label>
+        <div class="two">
+          <label>
+            Quantity
+            <input [(ngModel)]="invoiceForm.quantity" type="number" min="0" step="0.001" />
+          </label>
+          <label>
+            Unit net CHF
+            <input [(ngModel)]="invoiceForm.unitPriceNet" type="number" min="0" step="0.01" />
+          </label>
+        </div>
+        <label>
+          MWST
+          <select [(ngModel)]="invoiceForm.vatRate">
+            <option value="STANDARD">8.1% standard</option>
+            <option value="REDUCED">2.6% reduced</option>
+            <option value="ACCOMMODATION">3.8% accommodation</option>
+            <option value="ZERO">0% exempt</option>
+          </select>
+        </label>
+        <button class="primary" (click)="createInvoice()" [disabled]="busy()">
+          Create draft
+        </button>
+      </article>
+
+      <article class="card">
+        <h2>New customer</h2>
+        <label>Name<input [(ngModel)]="customerForm.name" /></label>
+        <div class="two">
+          <label>Street<input [(ngModel)]="customerForm.street" /></label>
+          <label>Number<input [(ngModel)]="customerForm.buildingNumber" /></label>
+        </div>
+        <div class="two">
+          <label>Postal code<input [(ngModel)]="customerForm.postalCode" /></label>
+          <label>City<input [(ngModel)]="customerForm.city" /></label>
+        </div>
+        <label>Email<input [(ngModel)]="customerForm.email" type="email" /></label>
+        <button class="primary" (click)="createCustomer()" [disabled]="busy()">
+          Add customer
+        </button>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Invoices</h2>
+      @for (invoice of invoices(); track invoice.id) {
+        <div class="invoice-row">
+          <div class="invoice-main">
+            <strong>{{ invoice.number ?? 'Draft' }}</strong>
+            <span>{{ invoice.customerName }}</span>
+            <small>Due {{ invoice.dueDate }}</small>
+          </div>
+          <span class="status" [class]="invoice.status.toLowerCase()">
+            {{ invoice.status }}
+          </span>
+          <div class="amount">
+            <strong>{{ money(invoice.totalGross) }}</strong>
+            <small>Remaining {{ money(balances()[invoice.id]?.remainingAmount) }}</small>
+          </div>
+          <div class="actions">
+            @if (invoice.status === 'DRAFT') {
+              <button (click)="invoiceAction(invoice, 'send')">Send</button>
+            }
+            @if (invoice.number) {
+              <button (click)="pdf(invoice)">PDF</button>
+            }
+            @if (invoice.status === 'OVERDUE') {
+              <button (click)="reminder(invoice)">Mahnung</button>
+            }
+            @if (invoice.status === 'SENT' || invoice.status === 'OVERDUE') {
+              <input
+                [(ngModel)]="paymentAmounts[invoice.id]"
+                type="number" min="0" step="0.01" placeholder="CHF" />
+              <button (click)="addPayment(invoice)">Pay</button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">No invoices yet.</p>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Customers</h2>
+      <div class="customer-grid">
+        @for (customer of customers(); track customer.id) {
+          <div>
+            <strong>{{ customer.name }}</strong>
+            <span>{{ customer.street }} {{ customer.buildingNumber }}</span>
+            <span>{{ customer.postalCode }} {{ customer.city }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+}

@@ -92,6 +92,10 @@ public class PaymentService {
         Invoice invoice = ownedInvoice(companyId, invoiceId);
         BigDecimal paid = paymentRepository.sumByInvoiceId(invoiceId);
         BigDecimal remaining = invoice.getTotalGross().subtract(paid);
+        if (invoice.getStatus() == InvoiceStatus.PAID) {
+            paid = invoice.getTotalGross();
+            remaining = BigDecimal.ZERO;
+        }
         if (remaining.signum() < 0) {
             remaining = BigDecimal.ZERO;
         }
